@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/objective_data.gd" id="1_ud5la"]
+[ext_resource type="Script" path="res://scripts/data/mission_data.gd" id="2_a2ght"]
+
+[sub_resource type="Resource" id="Resource_qusp5"]
+script = ExtResource("1_ud5la")
+target_id = &"med_box"
+count = 2
+
+[resource]
+script = ExtResource("2_a2ght")
+id = &"mutual_cold_meds"
+faction_id = &"mutual"
+title_key = "MISSION_MUTUAL_COLD_MEDS_TITLE"
+briefing_key = "MISSION_MUTUAL_COLD_MEDS_BRIEF"
+completion_key = "MISSION_MUTUAL_COLD_MEDS_DONE"
+objectives = Array[ExtResource("1_ud5la")]([SubResource("Resource_qusp5")])
+reward_money = 1200
+reward_items = {
+"medkit": 1
+}
+reward_reputation = {
+"mutual": 10
+}
+prerequisite_missions = Array[StringName]([&"mutual_first_run"])

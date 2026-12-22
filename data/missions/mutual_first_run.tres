@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/objective_data.gd" id="1_13d50"]
+[ext_resource type="Script" path="res://scripts/data/mission_data.gd" id="2_ldhn1"]
+
+[sub_resource type="Resource" id="Resource_ic5dl"]
+script = ExtResource("1_13d50")
+type = 2
+target_id = &"dock_fishmarket"
+
+[resource]
+script = ExtResource("2_ldhn1")
+id = &"mutual_first_run"
+faction_id = &"mutual"
+title_key = "MISSION_MUTUAL_FIRST_RUN_TITLE"
+briefing_key = "MISSION_MUTUAL_FIRST_RUN_BRIEF"
+completion_key = "MISSION_MUTUAL_FIRST_RUN_DONE"
+objectives = Array[ExtResource("1_13d50")]([SubResource("Resource_ic5dl")])
+reward_money = 500
+reward_items = {
+"bandage": 2
+}
+reward_reputation = {
+"mutual": 5
+}

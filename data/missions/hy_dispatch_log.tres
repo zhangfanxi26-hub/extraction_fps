@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/objective_data.gd" id="1_83m2d"]
+[ext_resource type="Script" path="res://scripts/data/mission_data.gd" id="2_8ywyl"]
+
+[sub_resource type="Resource" id="Resource_fmd7i"]
+script = ExtResource("1_83m2d")
+type = 4
+target_id = &"dispatch_terminal"
+
+[sub_resource type="Resource" id="Resource_n7md0"]
+script = ExtResource("1_83m2d")
+target_id = &"log_drive"
+
+[resource]
+script = ExtResource("2_8ywyl")
+id = &"hy_dispatch_log"
+faction_id = &"hengyuan"
+title_key = "MISSION_HY_DISPATCH_LOG_TITLE"
+briefing_key = "MISSION_HY_DISPATCH_LOG_BRIEF"
+completion_key = "MISSION_HY_DISPATCH_LOG_DONE"
+objectives = Array[ExtResource("1_83m2d")]([SubResource("Resource_fmd7i"), SubResource("Resource_n7md0")])
+reward_money = 2500
+reward_unlocks = Array[StringName]([&"checkpoint_code"])
+reward_reputation = {
+"hengyuan": 10
+}
+prerequisite_missions = Array[StringName]([&"mutual_first_run"])

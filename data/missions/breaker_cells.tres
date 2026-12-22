@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/objective_data.gd" id="1_oomem"]
+[ext_resource type="Script" path="res://scripts/data/mission_data.gd" id="2_s7fqj"]
+
+[sub_resource type="Resource" id="Resource_8ekbg"]
+script = ExtResource("1_oomem")
+type = 3
+target_id = &"dock_power_room"
+
+[sub_resource type="Resource" id="Resource_4s4bk"]
+script = ExtResource("1_oomem")
+target_id = &"battery_cell"
+count = 3
+
+[resource]
+script = ExtResource("2_s7fqj")
+id = &"breaker_cells"
+faction_id = &"breaker"
+title_key = "MISSION_BREAKER_CELLS_TITLE"
+briefing_key = "MISSION_BREAKER_CELLS_BRIEF"
+completion_key = "MISSION_BREAKER_CELLS_DONE"
+objectives = Array[ExtResource("1_oomem")]([SubResource("Resource_8ekbg"), SubResource("Resource_4s4bk")])
+reward_money = 2000
+reward_items = {
+"shotgun": 1
+}
+reward_reputation = {
+"breaker": 25,
+"mutual": -5
+}
+prerequisite_missions = Array[StringName]([&"mutual_cold_meds"])

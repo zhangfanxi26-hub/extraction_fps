@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/objective_data.gd" id="1_7tyww"]
+[ext_resource type="Script" path="res://scripts/data/mission_data.gd" id="2_1chgl"]
+
+[sub_resource type="Resource" id="Resource_4m7ap"]
+script = ExtResource("1_7tyww")
+type = 1
+target_id = &"breaker_grunt"
+count = 4
+requires_extraction = false
+
+[resource]
+script = ExtResource("2_1chgl")
+id = &"hy_clear_yard"
+faction_id = &"hengyuan"
+title_key = "MISSION_HY_CLEAR_YARD_TITLE"
+briefing_key = "MISSION_HY_CLEAR_YARD_BRIEF"
+completion_key = "MISSION_HY_CLEAR_YARD_DONE"
+objectives = Array[ExtResource("1_7tyww")]([SubResource("Resource_4m7ap")])
+reward_money = 3000
+reward_items = {
+"ammo_rifle": 90
+}
+reward_reputation = {
+"breaker": -10,
+"hengyuan": 10
+}
+prerequisite_missions = Array[StringName]([&"hy_dispatch_log"])
